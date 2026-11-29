@@ -1,0 +1,76 @@
+name: Windows build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install Inno Setup 7
+        shell: pwsh
+        run: ./build/Install-InnoSetup.ps1
+      - name: Check, build and package
+        shell: pwsh
+        env:
+          RELEASE_REF: ${{ github.ref }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          $tag = if ($env:RELEASE_REF.StartsWith('refs/tags/')) { $env:RELEASE_TAG } else { '' }
+          ./build/Build-Release.ps1 -Tag $tag
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ApexDock-Windows-x64
+          path: artifacts/release/*
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ApexDock-Windows-x64
+          path: release
+      - name: Publish stable GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_REPO: ${{ github.repository }}
+        run: |
+          $files = Get-ChildItem release -File | Where-Object Extension -in '.exe','.zip','.txt' | ForEach-Object FullName
+          $draft = gh release view $env:RELEASE_TAG --repo $env:RELEASE_REPO --json isDraft --jq '.isDraft' 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            if ($draft -ne 'true') { throw 'This tag already has a published release; use a new version tag.' }
+          } else {
+            gh release create $env:RELEASE_TAG --repo $env:RELEASE_REPO --verify-tag --draft --title "APEX Dock $env:RELEASE_TAG" --notes-file release/RELEASE_NOTES.md
+            if ($LASTEXITCODE -ne 0) { throw 'Release draft creation failed.' }
+          }
+          gh release upload $env:RELEASE_TAG @files --repo $env:RELEASE_REPO --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Asset upload failed; the release remains a draft.' }
+          gh release edit $env:RELEASE_TAG --repo $env:RELEASE_REPO --draft=false --prerelease=false --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed.' }

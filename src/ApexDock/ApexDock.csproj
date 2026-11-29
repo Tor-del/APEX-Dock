@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>Assets/apex-dock.ico</ApplicationIcon>
+    <Version>0.9.1</Version>
+    <Authors>Tor-del</Authors>
+    <Product>APEX Dock</Product>
+    <RepositoryUrl>https://github.com/Tor-del/APEX-Dock</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup><Resource Include="Assets/apex-dock.ico" /></ItemGroup>
+  <ItemGroup><Content Include="Assets/ThirdPartyNotices.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="../ApexDock.Native/bin/ApexGlass.dll" Link="ApexGlass.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ModernWpfUI" Version="1.0.0-rc.1" />
+  </ItemGroup>
+  <Target Name="CompileNativeGlass" BeforeTargets="BeforeBuild" Inputs="../ApexDock.Native/Glass.cpp;../ApexDock.Native/build.ps1" Outputs="../ApexDock.Native/bin/ApexGlass.dll">
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/../ApexDock.Native/build.ps1&quot;" />
+  </Target>
+</Project>

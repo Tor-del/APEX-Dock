@@ -1,0 +1,42 @@
+<Window x:Class="ApexDock.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:ApexDock"
+        Title="APEX Dock" Icon="Assets/apex-dock.ico" Width="300" Height="420" WindowStyle="None" ResizeMode="NoResize"
+        ShowInTaskbar="False" ShowActivated="False" AllowsTransparency="True" Background="Transparent" Topmost="False"
+        AllowDrop="True" DragOver="OnFreeDragOver" DragLeave="OnFreeDragLeave" Drop="OnFreeDrop" SourceInitialized="OnSourceInitialized" Loaded="OnLoaded" Closed="OnClosed">
+  <Border x:Name="GlassSurface" CornerRadius="24" BorderThickness="0" Padding="10,10,10,18" Background="#08263246">
+    <Grid>
+
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border x:Name="Handle" Background="Transparent" Cursor="SizeAll" ToolTip="Перетащите панель"
+                MouseLeftButtonDown="OnHandleDown" MouseMove="OnHandleMove" MouseLeftButtonUp="OnHandleUp" LostMouseCapture="OnHandleLostCapture">
+          <Grid Margin="0">
+            <Button x:Name="SettingsButton" Width="28" Height="28" HorizontalAlignment="Left" VerticalAlignment="Center" Click="OnSettingsClick"><TextBlock Text="&#xE713;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{DynamicResource TextBrush}"/></Button>
+            <StackPanel x:Name="Grip" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Border Width="22" Height="3" CornerRadius="2" Background="#B0D7E3F3" Margin="0,0,0,4"/>
+              <Border Width="22" Height="3" CornerRadius="2" Background="#60D7E3F3" />
+            </StackPanel>
+            <Button x:Name="SortButton" Width="28" Height="28" HorizontalAlignment="Right" VerticalAlignment="Center" Click="OnSortClick"><Path Data="M2,3 H18 M5,9 H15 M8,15 H12" Stroke="{DynamicResource TextBrush}" StrokeThickness="1.5" Width="16" Height="14" Stretch="Uniform"/></Button>
+          </Grid>
+        </Border>
+        <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled"
+                      CanContentScroll="False" PanningMode="VerticalOnly" Margin="0,2,0,7">
+          <local:DockColumnPanel x:Name="Entries"><Border x:Name="DropZone" Height="24" Background="#01FFFFFF" CornerRadius="8"><Border Height="2" Width="40" CornerRadius="1" Background="#304D6C89" VerticalAlignment="Center"/></Border><Border x:Name="WindowDropZone" Height="18" Background="#01FFFFFF" CornerRadius="8"/>
+        <ScrollViewer x:Name="FooterViewport" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="Footer" Margin="0,6,0,10">
+          <Button x:Name="ClockPanel" Style="{StaticResource PlainClockButton}" Visibility="Collapsed" HorizontalAlignment="Center" Click="OnClockClick" Padding="4,8"><StackPanel><TextBlock x:Name="ClockTime" Foreground="{DynamicResource TextBrush}" FontSize="24" FontWeight="Light" HorizontalAlignment="Center"/><TextBlock x:Name="ClockDate" Foreground="{DynamicResource MutedBrush}" FontSize="11" HorizontalAlignment="Center" Margin="0,2,0,0"/></StackPanel></Button>
+
+        </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer x:Name="ReminderScroller" Visibility="Collapsed" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" Margin="0,8,0,0"><StackPanel x:Name="ReminderEntries"/></ScrollViewer>
+          <Border x:Name="FlexibleGap" MinHeight="12" Background="#01000000" Visibility="Collapsed"/>
+          </local:DockColumnPanel>
+        </ScrollViewer>
+        <Border x:Name="HeightGrip" Grid.Row="2" Height="10" VerticalAlignment="Bottom" Background="Transparent" Cursor="SizeNS" MouseLeftButtonDown="OnHeightDown" MouseMove="OnHeightMove" MouseLeftButtonUp="OnHeightUp"><Border Width="26" Height="3" Background="{DynamicResource MutedBrush}" CornerRadius="2" VerticalAlignment="Center"/></Border>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>
+
+
+
