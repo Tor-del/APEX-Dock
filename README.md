@@ -117,6 +117,8 @@ Additional UI and installer probes live in `tests`. Some move the pointer, open 
 
 GitHub Actions builds on pushes to `main`, pull requests, and manual runs. Pushing a matching `v{version}` tag also publishes a GitHub Release with the installer, portable archive, and checksums. Published release binaries are not overwritten.
 
+Changes to `RELEASE_NOTES.md` on `main` update the description of the published release matching the project version. The separate release-description workflow uses `contents: write` to update the text while preserving existing downloads.
+
 ## Current limitations
 
 APEX Dock is an actively developed prototype. Windows 11 x64 is the supported target.

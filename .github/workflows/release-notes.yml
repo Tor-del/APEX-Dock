@@ -1,0 +1,45 @@
+name: Update release description
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - RELEASE_NOTES.md
+      - .github/workflows/release-notes.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-description
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Update the existing release description
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_REPO: ${{ github.repository }}
+        run: |
+          [xml]$project = Get-Content src/ApexDock/ApexDock.csproj -Raw
+          $version = [string]$project.Project.PropertyGroup.Version
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid project version.' }
+          if ((Get-Content RELEASE_NOTES.md -TotalCount 1) -cne "# APEX Dock $version") { throw 'Release notes must match the project version.' }
+          $tag = "v$version"
+          $json = gh release list --repo $env:RELEASE_REPO --limit 100 --json tagName,isDraft
+          if ($LASTEXITCODE -ne 0) { throw 'Could not list releases.' }
+          $release = @($json | ConvertFrom-Json) | Where-Object { $_.tagName -ceq $tag -and -not $_.isDraft } | Select-Object -First 1
+          if ($null -eq $release) { Write-Output "No published $tag release yet; notes will be used when it is published."; exit 0 }
+          gh release edit $tag --repo $env:RELEASE_REPO --notes-file RELEASE_NOTES.md
+          if ($LASTEXITCODE -ne 0) { throw 'Release description update failed.' }
