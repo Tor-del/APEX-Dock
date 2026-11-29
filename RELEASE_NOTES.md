@@ -1,18 +1,31 @@
 # APEX Dock 0.9.1
 
-- Настройка показа имени процесса на плашках окон.
-- Время работы вынесено в отдельную колонку: длинное имя процесса сокращается, оставляя место времени.
-- Выбор источника времени: автоматический, запуск процесса или открытие конкретного окна.
-- Для окон, открытых до запуска dock, режим возраста окна показывает нижнюю границу со знаком ≥; для новых окон используется событие создания окна.
+A vertical, Liquid Glass-inspired dock for Windows 11 that works alongside the Windows taskbar.
 
-## 0.9.0
+## New in 0.9.1
 
-- Перетаскивание блоков в настройках расположения и растягиваемое «Свободное место» для разделения верхней и нижней частей панели.
-- Опциональный режим Windows AppBar: резервирование полосы у левого или правого края монитора, которую учитывают обычные развёрнутые окна. Перенос от края освобождает место.
-- Имена таймеров и будильников по их длительности или времени срабатывания, если имя не указано.
-- Вкладка «Команда» и фокус ввода по умолчанию. Двойной клик по часам открывает стеклянную быструю команду поверх окон; Escape закрывает её.
-- Раздел «О программе»: автор Tor-del, поддержка Codex, версия, GitHub, проверка обновлений и полный сброс данных с перезапуском.
-- Асинхронные обновления через GitHub Releases с проверкой версии, точного имени и адреса установщика, отменой запросов и пропуском выбранного релиза.
-- Сборка и публикация Setup x64, самодостаточного Portable ZIP и SHA-256 через GitHub Actions для тегов `v{version}`.
+- **Optional process names:** show or hide the process name on window rows in Dock and windows settings.
+- **Readable elapsed time:** time now occupies a separate column. Long process names are shortened instead of hiding the time.
+- **Process uptime or window age:** choose whether elapsed time starts with the process or with the individual window. Automatic mode preserves the previous behavior.
+- **Honest tracking for existing windows:** windows already open when dock starts show time since first detection, marked with **≥**. Newly created windows use their observed creation time.
 
-Updates open the installer in your browser. Download and run it manually; normal installation preserves application data. The installer requires Windows 11 x64.
+These preferences apply immediately and persist after restart.
+
+## Included features
+
+- Individually displayed windows from all monitors, pinned launchers, drag-and-drop reordering, and window controls.
+- Adjustable transparency and blur, light/dark/system themes, custom accents, and configurable panel sizing.
+- Reorderable layout sections, a flexible spacer, and optional screen-edge space reservation.
+- Clocks, multiple named timers and alarms, pause/resume, selected-weekday alarms, and separate sounds and volume controls.
+- English and Russian reminder commands, plus a quick-command window opened by double-clicking the clock.
+- English and Russian interfaces, startup registration, taskbar shortcut import, and update checks.
+
+## Downloads
+
+- **ApexDock-Setup-0.9.1-x64.exe** — installer with the .NET runtime included.
+- **ApexDock-Portable-0.9.1-x64.zip** — extract all files together and run `ApexDock.exe`.
+- **SHA256SUMS.txt** — SHA-256 checksums for both downloads.
+
+**Requires Windows 11 x64.** The binaries are currently unsigned. Normal upgrades preserve application data; leave **Clean installation** unchecked to keep your settings, shortcuts, and reminders.
+
+Created by **Tor-del**, with development support from **Codex**.
