@@ -37,6 +37,9 @@ internal static class Appearance
         Set("BorderBrush", Dark ? Color.FromArgb(45, 200, 220, 240) : Color.FromArgb(60, 40, 60, 80));
         Set("TrackBrush", Dark ? Color.FromRgb(82, 97, 118) : Color.FromRgb(159, 174, 193));
         Set("AccentBrush", Accent);
+        double Channel(byte value) { double component = value / 255.0; return component <= .04045 ? component / 12.92 : Math.Pow((component + .055) / 1.055, 2.4); }
+        double luminance = .2126 * Channel(Accent.R) + .7152 * Channel(Accent.G) + .0722 * Channel(Accent.B);
+        Set("AccentTextBrush", luminance > .179 ? Colors.Black : Colors.White);
     }
     [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(nint hwnd, int attribute, ref int value, int size);
     public static void StyleWindow(Window window)

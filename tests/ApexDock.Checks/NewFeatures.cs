@@ -34,6 +34,7 @@ internal static partial class Program
             button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); card.Update(DateTimeOffset.Now);
             Check(!timer.Fired && !timer.Paused && timer.Due >= before.AddMinutes(3) && timer.Due <= DateTimeOffset.Now.AddMinutes(3) && timer.TimerDuration == TimeSpan.FromMinutes(3), "dock restart starts a full original duration after expiry");
             Check(changes == 3 && opened == 0 && timer.Label == "Tea" && !timer.RepeatSound && Equals(button.Content, "Ⅱ"), "dock restart saves the change, keeps timer preferences and restores pause without opening the manager");
+            CheckAutomaticUpdateWindow();
         }
         finally { application.Shutdown(); }
     }

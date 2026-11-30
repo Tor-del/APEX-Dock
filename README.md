@@ -76,9 +76,9 @@ Settings, pinned shortcuts, and reminders are stored under `%LOCALAPPDATA%\ApexD
 
 ## Updates
 
-APEX Dock checks stable releases from this repository. You can also select **Check for updates** in **About**. The update dialog opens the installer in your browser; download and run it to upgrade. Installation is initiated by you.
+APEX Dock checks stable releases from this repository. You can also select **Check for updates** in **About**. Click **Download and install** in the update dialog to download and verify the installer, install the update silently into the current application folder, and restart APEX Dock automatically. Your settings, pins, timers, and language are preserved. Downloads show progress and can be cancelled before installation starts. Manual download remains available.
 
-See [release notes](RELEASE_NOTES.md) for the latest changes. Version **0.9.2** replaces the disabled pause button on finished dock timers with a restart button that starts the original duration again.
+See [release notes](RELEASE_NOTES.md) for the latest changes. Version **0.9.3** adds automatic downloading, verified installation, and restart from the update dialog.
 
 ## Build from source
 
@@ -106,8 +106,10 @@ dotnet run --project tests/ApexDock.Checks/ApexDock.Checks.csproj -c Release -- 
 Build the installer, self-contained portable archive, and checksums:
 
 ```powershell
-./build/Build-Release.ps1 -Tag v0.9.2
+./build/Build-Release.ps1 -Tag v0.9.3
 ```
+
+Direct GitHub downloads and automatic installation are enabled by default. For Steam or Microsoft Store distribution, build or publish with `-p:EnableDirectUpdates=false`. This hides both **Download and install** and **Download manually**, and blocks the direct updater. Release notes and dismissal actions remain available.
 
 Outputs are placed in `artifacts/release`. The version is defined in `src/ApexDock/ApexDock.csproj`; the tag must match it. For development, an absolute `APEX_DOCK_DATA_DIR` environment variable can isolate application data from your normal profile.
 

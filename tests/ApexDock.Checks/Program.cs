@@ -43,9 +43,28 @@ internal static partial class Program
         }
         Directory.CreateDirectory(profile);
         if (!File.Exists(Path.Combine(profile, "settings.json"))) File.WriteAllText(Path.Combine(profile, "settings.json"), "{}");
+        if (args.Length == 2 && args[0] == "--update-preview") { PreviewAutomaticUpdate(Path.GetFullPath(args[1])); return 0; }
+        if (args.Length == 1 && args[0] == "--download-update-fixture")
+        {
+            using var service = new UpdateService();
+            var release = service.CheckAsync(new Version(0, 0, 0), CancellationToken.None).GetAwaiter().GetResult().Release ?? throw new Exception("No published release found.");
+            using var installer = new UpdateInstaller();
+            using var prepared = installer.DownloadAsync(release, new DownloadProgress(), CancellationToken.None).GetAwaiter().GetResult();
+            Check(File.Exists(prepared.InstallerPath), "real GitHub release download follows redirects and passes SHA-256 verification: " + release.Tag);
+            return 0;
+        }
+        if (args.Length == 4 && args[0] == "--update-handoff-fixture")
+        {
+            string stage = Path.Combine(Path.GetTempPath(), "ApexDock-Update-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(stage);
+            string setup = Path.Combine(stage, "setup.exe"); File.Copy(Path.GetFullPath(args[1]), setup);
+            using var prepared = new PreparedUpdate(stage, setup, Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(setup))));
+            prepared.StartAsync(Path.GetFullPath(args[2]), "ru").GetAwaiter().GetResult();
+            File.WriteAllText(Path.GetFullPath(args[3]), stage);
+            return 0;
+        }
         if (args.Contains("--ci"))
         {
-            try { CheckRemindersAndSorting(); CheckPauseRepeatAndGrammar(); CheckSoundsAndRelativeCommands(); CheckNewModels(); CheckUpdateProtocol().GetAwaiter().GetResult(); CheckDockTimerActions(); Console.WriteLine($"All {passed} CI checks passed."); return 0; }
+            try { CheckRemindersAndSorting(); CheckPauseRepeatAndGrammar(); CheckSoundsAndRelativeCommands(); CheckNewModels(); CheckUpdateProtocol().GetAwaiter().GetResult(); CheckAutomaticUpdateDownload().GetAwaiter().GetResult(); CheckDockTimerActions(); Console.WriteLine($"All {passed} CI checks passed."); return 0; }
             catch (Exception error) { Console.Error.WriteLine(error); return 1; }
         }
         if (args.Contains("--layout-ui") || args.Contains("--v09-ui") || args.Contains("--glass-ui"))
