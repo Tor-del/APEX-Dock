@@ -1,5 +1,10 @@
 # APEX Dock — технический прототип
 
+[![Windows CI](https://github.com/Tor-del/APEX-Dock/actions/workflows/windows.yml/badge.svg?branch=main&event=push)](https://github.com/Tor-del/APEX-Dock/actions/workflows/windows.yml?query=branch%3Amain)
+[![Latest stable release](https://img.shields.io/github/v/release/Tor-del/APEX-Dock)](https://github.com/Tor-del/APEX-Dock/releases/latest)
+[![Platform: Windows 11 x64](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D4)](https://github.com/Tor-del/APEX-Dock/blob/main/README.md#install)
+[![.NET 10 / WPF](https://img.shields.io/badge/.NET-10%20%2F%20WPF-512BD4)](https://github.com/Tor-del/APEX-Dock/blob/main/src/ApexDock/ApexDock.csproj)
+
 [English documentation](README.md) · [Скачать последнюю версию](https://github.com/Tor-del/APEX-Dock/releases/latest)
 
 Вертикальный dock для Windows 11 на C# / .NET 10 / WPF. По умолчанию находится поверх обычных окон. Если отключить **Поверх всех окон**, располагается на уровне рабочего стола. Панель задач Windows продолжает работать как обычно.
