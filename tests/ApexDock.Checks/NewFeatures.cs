@@ -11,6 +11,33 @@ using ApexDock;
 
 internal static partial class Program
 {
+    private static void CheckDockTimerActions()
+    {
+        var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        application.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/ApexDock;component/GlassTheme.xaml") });
+        try
+        {
+            var timer = new Reminder { Due = DateTimeOffset.Now.AddMinutes(3), TimerDuration = TimeSpan.FromMinutes(3), Label = "Tea", RepeatSound = false };
+            int changes = 0, opened = 0;
+            var card = new DockReminderCard(timer, () => changes++, () => { }, () => opened++);
+            var actions = ((Grid)card.Content).Children.OfType<StackPanel>().Single(p => Grid.GetColumn(p) == 1);
+            var button = actions.Children.OfType<Button>().First();
+            Check(button.IsEnabled && Equals(button.Content, "Ⅱ"), "running dock timer offers pause");
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); card.Update(DateTimeOffset.Now);
+            Check(timer.Paused && button.IsEnabled && Equals(button.Content, "▶"), "dock timer pause switches to resume");
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); card.Update(DateTimeOffset.Now);
+            Check(!timer.Paused && Equals(button.Content, "Ⅱ"), "dock timer resume restores pause");
+            timer.Due = DateTimeOffset.Now.AddSeconds(-1);
+            ReminderParser.TakeDue(new[] { timer }, DateTimeOffset.Now); card.Update(DateTimeOffset.Now);
+            Check(button.IsEnabled && Equals(button.Content, "↻") && Equals(button.ToolTip, L.T("Перезапустить таймер", "Restart timer")) && System.Windows.Automation.AutomationProperties.GetName(button) == (string)button.ToolTip, "finished dock timer offers an accessible restart action");
+            var before = DateTimeOffset.Now;
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); card.Update(DateTimeOffset.Now);
+            Check(!timer.Fired && !timer.Paused && timer.Due >= before.AddMinutes(3) && timer.Due <= DateTimeOffset.Now.AddMinutes(3) && timer.TimerDuration == TimeSpan.FromMinutes(3), "dock restart starts a full original duration after expiry");
+            Check(changes == 3 && opened == 0 && timer.Label == "Tea" && !timer.RepeatSound && Equals(button.Content, "Ⅱ"), "dock restart saves the change, keeps timer preferences and restores pause without opening the manager");
+        }
+        finally { application.Shutdown(); }
+    }
+
     private static void CheckNewModels()
     {
         CheckWindowTimeSources();

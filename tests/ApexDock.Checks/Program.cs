@@ -45,7 +45,7 @@ internal static partial class Program
         if (!File.Exists(Path.Combine(profile, "settings.json"))) File.WriteAllText(Path.Combine(profile, "settings.json"), "{}");
         if (args.Contains("--ci"))
         {
-            try { CheckRemindersAndSorting(); CheckPauseRepeatAndGrammar(); CheckSoundsAndRelativeCommands(); CheckNewModels(); CheckUpdateProtocol().GetAwaiter().GetResult(); Console.WriteLine($"All {passed} CI checks passed."); return 0; }
+            try { CheckRemindersAndSorting(); CheckPauseRepeatAndGrammar(); CheckSoundsAndRelativeCommands(); CheckNewModels(); CheckUpdateProtocol().GetAwaiter().GetResult(); CheckDockTimerActions(); Console.WriteLine($"All {passed} CI checks passed."); return 0; }
             catch (Exception error) { Console.Error.WriteLine(error); return 1; }
         }
         if (args.Contains("--layout-ui") || args.Contains("--v09-ui") || args.Contains("--glass-ui"))

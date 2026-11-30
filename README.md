@@ -78,7 +78,7 @@ Settings, pinned shortcuts, and reminders are stored under `%LOCALAPPDATA%\ApexD
 
 APEX Dock checks stable releases from this repository. You can also select **Check for updates** in **About**. The update dialog opens the installer in your browser; download and run it to upgrade. Installation is initiated by you.
 
-See [release notes](RELEASE_NOTES.md) for the latest changes. Version **0.9.1** adds process-name visibility, a separate elapsed-time column, and a choice between process uptime and individual window age.
+See [release notes](RELEASE_NOTES.md) for the latest changes. Version **0.9.2** replaces the disabled pause button on finished dock timers with a restart button that starts the original duration again.
 
 ## Build from source
 
@@ -106,7 +106,7 @@ dotnet run --project tests/ApexDock.Checks/ApexDock.Checks.csproj -c Release -- 
 Build the installer, self-contained portable archive, and checksums:
 
 ```powershell
-./build/Build-Release.ps1 -Tag v0.9.1
+./build/Build-Release.ps1 -Tag v0.9.2
 ```
 
 Outputs are placed in `artifacts/release`. The version is defined in `src/ApexDock/ApexDock.csproj`; the tag must match it. For development, an absolute `APEX_DOCK_DATA_DIR` environment variable can isolate application data from your normal profile.

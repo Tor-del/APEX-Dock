@@ -30,7 +30,15 @@ internal sealed class DockReminderCard : Button
         if (reminder.Kind == "timer")
         {
             pause = Action("Ⅱ", "DockPauseReminder:");
-            pause.Click += (_, e) => { e.Handled = true; if (reminder.Paused) reminder.Resume(DateTimeOffset.Now); else reminder.Pause(DateTimeOffset.Now); changed(); };
+            pause.Click += (_, e) =>
+            {
+                e.Handled = true;
+                var now = DateTimeOffset.Now;
+                if (reminder.Fired && reminder.TimerDuration is TimeSpan duration) reminder.RearmTimer(duration, now);
+                else if (reminder.Paused) reminder.Resume(now);
+                else reminder.Pause(now);
+                changed();
+            };
         }
         var cancel = Action("", "DockCancelReminder:"); cancel.Content = Glyphs.Close(); cancel.ToolTip = L.T("Отменить", "Cancel");
         AutomationProperties.SetName(cancel, (string)cancel.ToolTip);
@@ -46,9 +54,10 @@ internal sealed class DockReminderCard : Button
         ToolTip = reminder.Name + "\n" + reminder.Status(now) + (reminder.Kind == "alarm" ? "\n" + reminder.RepeatDescription : "");
         if (pause is not null)
         {
-            pause.Content = reminder.Paused ? "▶" : "Ⅱ"; pause.ToolTip = reminder.Paused ? L.T("Продолжить", "Resume") : L.T("Пауза", "Pause");
+            pause.Content = reminder.Fired ? "↻" : reminder.Paused ? "▶" : "Ⅱ";
+            pause.ToolTip = reminder.Fired ? L.T("Перезапустить таймер", "Restart timer") : reminder.Paused ? L.T("Продолжить", "Resume") : L.T("Пауза", "Pause");
             AutomationProperties.SetName(pause, (string)pause.ToolTip);
-            pause.IsEnabled = !reminder.Fired && (reminder.Paused || reminder.Due > now);
+            pause.IsEnabled = reminder.Fired ? reminder.TimerDuration is TimeSpan duration && duration > TimeSpan.Zero && duration <= TimeSpan.FromDays(365) : reminder.Paused || reminder.Due > now;
         }
     }
 }

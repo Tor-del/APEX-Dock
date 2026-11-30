@@ -1,8 +1,12 @@
-# APEX Dock 0.9.1
+# APEX Dock 0.9.2
 
 A vertical, Liquid Glass-inspired dock for Windows 11 that works alongside the Windows taskbar.
 
-## New in 0.9.1
+## New in 0.9.2
+
+- **Restart finished timers from the dock:** when a timer finishes, its pause button becomes a restart button. Click it to start the original duration again while keeping the timer's name and sound preferences.
+
+## Included from 0.9.1
 
 - **Optional process names:** show or hide the process name on window rows in Dock and windows settings.
 - **Readable elapsed time:** time now occupies a separate column. Long process names are shortened instead of hiding the time.
@@ -22,8 +26,8 @@ These preferences apply immediately and persist after restart.
 
 ## Downloads
 
-- **ApexDock-Setup-0.9.1-x64.exe** — installer with the .NET runtime included.
-- **ApexDock-Portable-0.9.1-x64.zip** — extract all files together and run `ApexDock.exe`.
+- **ApexDock-Setup-0.9.2-x64.exe** — installer with the .NET runtime included.
+- **ApexDock-Portable-0.9.2-x64.zip** — extract all files together and run `ApexDock.exe`.
 - **SHA256SUMS.txt** — SHA-256 checksums for both downloads.
 
 **Requires Windows 11 x64.** The binaries are currently unsigned. Normal upgrades preserve application data; leave **Clean installation** unchecked to keep your settings, shortcuts, and reminders.
